@@ -209,3 +209,8 @@ logscale:
                 - Logscale
             system_action: false
           include_test_data: false
+docs:
+    path: app_docs
+    entrypoint: README.md
+    links:
+        - rapid-response-create-job.png
