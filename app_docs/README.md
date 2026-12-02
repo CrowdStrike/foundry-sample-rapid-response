@@ -1,17 +1,16 @@
-# Rapid Response
+# Rapid response
 
-Rapid Response installs software on, or removes files from, Windows hosts. You create a job that says what to do and which hosts to act on, and the app runs it with Real Time Response (RTR) through a Falcon Fusion workflow, once or on a schedule.
+Rapid response installs software on Windows hosts and removes files from them. Each job says what to install or remove and which hosts to act on. The app runs the job through a Falcon Fusion workflow that uses Real Time Response (RTR), either once or on a schedule.
 
 ## What the app needs
 
-- Windows hosts with the Falcon sensor. Jobs run RTR commands, so the hosts need to be reachable by RTR.
-- Permission to install Falcon Foundry apps.
+The hosts need the Falcon sensor and must be reachable by RTR, because each job runs RTR commands on them. You also need permission to install Falcon Foundry apps.
 
 The app asks for these API scopes when you install it: Real time response (admin): write, Hosts: read and write, Host groups: read, Workflow: read and write, and User Management: read.
 
 ## Create a job
 
-Open **Rapid Response** from the app's navigation and select **Create job**. The job wizard has four steps.
+Open **Rapid response** from the app's navigation and select **Create job**. The job wizard has four steps.
 
 1. **Enter details.** Give the job a unique name, and optionally a description and the people to notify.
 
