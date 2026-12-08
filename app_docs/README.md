@@ -2,11 +2,17 @@
 
 Rapid response installs software on Windows hosts and removes files from them. Each job says what to install or remove and which hosts to act on. The app runs the job through a Falcon Fusion workflow that uses Real Time Response (RTR), either once or on a schedule.
 
-## What the app needs
+## Prerequisites
 
-The hosts need the Falcon sensor and must be reachable by RTR, because each job runs RTR commands on them. You also need permission to install Falcon Foundry apps.
-
-The app asks for these API scopes when you install it: Real time response (admin): write, Hosts: read and write, Host groups: read, Workflow: read and write, and User Management: read.
+- **Falcon Foundry, Falcon Insight, Falcon Next-Gen SIEM, or Charlotte Agentic SOAR.** Any one of these [lets you install Falcon Foundry apps](https://docs.crowdstrike.com/access?ft:originId=y3b1305d). The base [execution entitlement tier](https://docs.crowdstrike.com/access?ft:originId=oe5fed33) includes 10,000 action executions a month.
+- **Real Time Response.** Each job runs RTR commands on its hosts through a Falcon Fusion workflow, so the hosts need the Falcon sensor, must run Windows, and must be reachable by RTR.
+- **Scopes.** The app asks for these API scopes when you install it:
+  - **Real time response (admin): write** to manage RTR put files and run the install and remove commands on hosts.
+  - **Hosts: read and write** to list the hosts you can target and count the hosts in each host group.
+  - **Host groups: read** to list the host groups you can target.
+  - **Workflow: read and write** to create the Falcon Fusion workflow that runs each job and notifies people when it finishes.
+  - **User Management: read** to list the people you can notify about a job.
+- **Roles.** Installing needs App User, App Developer, or Falcon Administrator. The app defines no roles of its own, so anyone in your CID can open it and create jobs that run on your hosts once it's installed.
 
 ## Create a job
 
