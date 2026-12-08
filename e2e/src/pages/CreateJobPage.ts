@@ -71,8 +71,10 @@ export class CreateJobPage extends BasePage {
     await this.page.keyboard.press('Escape');
   }
 
+  // Steps can briefly render two copies of the form's submit button
+  // (during the step transition, or in nested query components), and both submit the same form
   async next(): Promise<void> {
-    await this.frame.getByRole('button', { name: 'Next' }).click();
+    await this.frame.getByRole('button', { name: 'Next' }).first().click();
   }
 
   async save(): Promise<void> {
