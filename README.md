@@ -133,7 +133,10 @@ You should be able to create a job and save it.
   * PowerShell
 * UI
   * HTML, CSS
-  * TypeScript, React
+  * TypeScript, React, React Router
+  * React Hook Form and Zod for forms and validation
+  * Shoelace web components, Framer Motion
+  * Vite for builds, Vitest for tests
 
 ### Directory structure
 
@@ -150,6 +153,29 @@ You should be able to create a job and save it.
   * `Install_software_Job_Template.yml`: Workflow to upload and invoke an executable via RTR on hosts. Results are written to LogScale.
   * `Notify_job_execution_template.yml`: Workflow which notifies the `job_history` function to report results of the `Install_software_Job_Template` and `Remove_file_template.yml`.
   * `Remove_file_template.yml`: Workflow to remove files from targeted hosts. Results are written to LogScale.
+
+### Developing the UI
+
+The UI page lives in `ui/pages/rapid-response-react` and uses pnpm. Run the `pnpm` commands below from that directory and `foundry` commands from the repo root.
+
+```shell
+cd ui/pages/rapid-response-react
+pnpm install
+```
+
+**Standalone mode.** Run `pnpm vite` and open the URL Vite prints (usually http://localhost:5173). The Foundry bridge is mocked, so `falcon.connect()`, API calls, and functions return fake data from `src/mock`. You don't need the Falcon console for this.
+
+**Developer mode in the Falcon console.** The page runs in an iframe in the Falcon console, which loads it from `http://localhost:25678` when developer mode is on. Run `pnpm dev` to type-check and rebuild `dist` on every change, then run `foundry ui run` from the repo root to serve `dist` at that address. To use mock data in the console, start the build with `VITE_MOCK_BRIDGE_ENABLED=true pnpm dev`.
+
+**Build, test, and lint.**
+
+```shell
+pnpm build        # type-check and write the production bundle to dist
+pnpm test         # Vitest, in watch mode (add --run for a single run)
+pnpm lint         # ESLint
+```
+
+`dist` is committed because `manifest.yml` deploys it as is, so run `pnpm build` and commit the result after changing the UI. The build also writes `stats.html`, a treemap of the bundle that shows which dependencies take up the most space.
 
 ## Foundry resources
 
