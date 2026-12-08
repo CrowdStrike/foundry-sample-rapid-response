@@ -1,0 +1,91 @@
+/**
+ * CreateJobPage - The multi-step Create Job form
+ */
+
+import { Page, FrameLocator, Locator } from '@playwright/test';
+import { BasePage } from '@crowdstrike/foundry-playwright';
+
+export class CreateJobPage extends BasePage {
+  private readonly frame: FrameLocator;
+
+  constructor(page: Page) {
+    super(page, 'CreateJobPage');
+    this.frame = page.frameLocator('iframe[name="portal"]').first();
+  }
+
+  protected getPagePath(): string {
+    return '#/create-job';
+  }
+
+  protected async verifyPageLoaded(): Promise<void> {
+    await this.frame.getByText('Add details about this job').waitFor({ state: 'visible', timeout: 30000 });
+  }
+
+  async waitForForm(): Promise<void> {
+    await this.verifyPageLoaded();
+    this.logger.success('Create Job form loaded');
+  }
+
+  /**
+   * Options in the "Notify these people" select, loaded from user management
+   */
+  async openNotifyOptions(): Promise<Locator> {
+    this.logger.step('Open "Notify these people" options');
+    await this.frame.locator('.select__control').click();
+    return this.frame.locator('.select__option');
+  }
+
+  async fillJobDetails(jobName: string): Promise<void> {
+    this.logger.step(`Fill job details: ${jobName}`);
+    await this.frame.locator('#jobName').fill(jobName);
+    await this.next();
+  }
+
+  async fillRemoveFileQuery(fileName: string, filePath: string): Promise<void> {
+    this.logger.step('Choose the Remove file job type');
+    await this.frame.locator('#remove').check();
+    await this.frame.locator('#fileName').fill(fileName);
+    await this.frame.locator('#filePath').fill(filePath);
+    await this.next();
+  }
+
+  /** Host group select on the "Choose target hosts" step */
+  hostGroupSelect(): Locator {
+    return this.frame.locator('sl-select').nth(0);
+  }
+
+  /** Host select on the "Choose target hosts" step (shown after choosing "Host(s)") */
+  hostSelect(): Locator {
+    return this.frame.locator('sl-select').nth(1);
+  }
+
+  async waitForTargetStep(): Promise<void> {
+    await this.frame.getByText('Choose target hosts').waitFor({ state: 'visible', timeout: 15000 });
+  }
+
+  async chooseIndividualHosts(): Promise<void> {
+    this.logger.step('Target individual hosts');
+    await this.frame.locator('#hosts').check();
+  }
+
+  async selectFirstHost(): Promise<void> {
+    this.logger.step('Select the first host');
+    await this.hostSelect().click();
+    await this.hostSelect().locator('sl-option').first().click();
+    await this.page.keyboard.press('Escape');
+  }
+
+  async next(): Promise<void> {
+    await this.frame.getByRole('button', { name: 'Next' }).click();
+  }
+
+  async save(): Promise<void> {
+    this.logger.step('Save the job');
+    await this.frame.getByRole('button', { name: 'Save' }).click();
+  }
+
+  /** Link to a job in the All Jobs table */
+  jobLink(jobName: string): Locator {
+    return this.frame.getByRole('link', { name: jobName, exact: true });
+  }
+}
