@@ -18,7 +18,7 @@ export class CreateJobPage extends BasePage {
   }
 
   protected async verifyPageLoaded(): Promise<void> {
-    await this.frame.getByText('Add details about this job').waitFor({ state: 'visible', timeout: 30000 });
+    await this.frame.getByRole('heading', { name: 'Add details about this job' }).waitFor({ state: 'visible', timeout: 30000 });
   }
 
   async waitForForm(): Promise<void> {
@@ -60,7 +60,7 @@ export class CreateJobPage extends BasePage {
   }
 
   async waitForTargetStep(): Promise<void> {
-    await this.frame.getByText('Choose target hosts').waitFor({ state: 'visible', timeout: 15000 });
+    await this.frame.getByRole('heading', { name: 'Choose target hosts' }).waitFor({ state: 'visible', timeout: 15000 });
   }
 
   async chooseIndividualHosts(): Promise<void> {
