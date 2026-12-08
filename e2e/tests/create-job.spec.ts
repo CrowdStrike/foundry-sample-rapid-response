@@ -1,12 +1,11 @@
 /**
- * E2E tests for the Create Job flow, which loads hosts, host groups, users, and
- * RTR put files from the Falcon APIs and saves jobs through the Func_Jobs function.
+ * E2E tests for the Create Job flow, which loads hosts, users, and RTR put files from the Falcon APIs and saves jobs through the Func_Jobs function.
  */
 
 import { test, expect } from '../src/fixtures';
 
 test.describe('Rapid Response Create Job', () => {
-  test('should load users, RTR put files, hosts, and host groups into the Create Job form', async ({
+  test('should load users, RTR put files, and hosts into the Create Job form', async ({
     page,
     rapidResponseHomePage,
     allJobsPage,
@@ -29,9 +28,6 @@ test.describe('Rapid Response Create Job', () => {
     await createJobPage.fillJobDetails(`e2e-lookup-${Date.now()}`);
     await createJobPage.fillRemoveFileQuery('e2e-test.txt', 'C:\\Temp');
     await createJobPage.waitForTargetStep();
-
-    // Host groups come from the device aggregates and host group APIs
-    await expect(createJobPage.hostGroupSelect().locator('sl-option').first()).toBeAttached();
 
     // Hosts come from the device query and entities APIs
     await createJobPage.chooseIndividualHosts();

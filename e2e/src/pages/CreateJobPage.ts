@@ -49,13 +49,9 @@ export class CreateJobPage extends BasePage {
     await this.next();
   }
 
-  /** Host group select on the "Choose target hosts" step */
-  hostGroupSelect(): Locator {
-    return this.frame.locator('sl-select').nth(0);
-  }
-
   /** Host select on the "Choose target hosts" step (shown after choosing "Host(s)") */
   hostSelect(): Locator {
+    // The host group select comes first in the DOM, even when it's hidden
     return this.frame.locator('sl-select').nth(1);
   }
 
@@ -81,7 +77,8 @@ export class CreateJobPage extends BasePage {
 
   async save(): Promise<void> {
     this.logger.step('Save the job');
-    await this.frame.getByRole('button', { name: 'Save' }).click();
+    await // The step transition briefly renders two copies of the form's submit button
+    await this.frame.getByRole('button', { name: 'Save' }).first().click();
   }
 
   /** Link to a job in the All Jobs table */
