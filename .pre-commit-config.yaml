@@ -1,5 +1,5 @@
 repos:
   - repo: https://github.com/betterleaks/betterleaks
-    rev: 39d5bdcf34db54e944facac5cf6e8b03db5e2b99  # v1.10.1
+    rev: bc75d2b1c15aa90276023ec7fd4c61ef5853af76  # v2.0.3
     hooks:
       - id: betterleaks
